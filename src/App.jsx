@@ -8,6 +8,7 @@
 import { useState } from "react";
 import { COURSES } from "./courses";
 import CourseList from "./CourseList";
+import ScheduleSummary from "./ScheduleSummary";
 
 function App() {
   const [selectedCourses, setSelectedCourses] = useState([]);
@@ -21,6 +22,12 @@ function App() {
     setSelectedCourses([...selectedCourses, course]);
   }
 
+  function handleRemoveCourse(courseId) {
+    setSelectedCourses(
+      selectedCourses.filter((course) => course.id !== courseId),
+    );
+  }
+
   return (
     <main>
       <h1>OU CSE Semester Course Planner</h1>
@@ -30,6 +37,10 @@ function App() {
 
       <hr />
       {/* TICKET 2: Render your ScheduleSummary component below this line */}
+      <ScheduleSummary
+        selectedCourses={selectedCourses}
+        onRemoveCourse={handleRemoveCourse}
+      />
     </main>
   );
 }
