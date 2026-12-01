@@ -18,8 +18,7 @@ function App() {
     const alreadyAdded = selectedCourses.some((item) => item.id === course.id);
     if (alreadyAdded) return;
 
-    selectedCourses.push(course);
-    setSelectedCourses(selectedCourses);
+    setSelectedCourses([...selectedCourses, course]);
   }
 
   return (
